@@ -1,0 +1,90 @@
+#include <stdio.h>
+
+int main() {
+	int pizza_size;
+    int crust_type;
+    float total = 0;
+    char extra_cheese;
+    
+    //defined prices for diff sizes of pizza
+    
+    int small_pizza = 8;
+    int medium_pizza = 10;
+    int large_pizza= 12;
+
+
+    printf("Choose a pizza size:\n");
+    printf("1. Small($8)\n");
+    printf("2. Medium($10)\n");
+    printf("3. Large($12)\n");
+    printf("Enter your choice: ");
+    scanf("%d", &pizza_size);
+
+    if (pizza_size == 1) {
+        printf("You chose Small pizza.\n");
+        total=small_pizza;
+    } else if (pizza_size == 2) {
+        printf("You chose Medium pizza.\n");
+        total=medium_pizza;
+    } else if (pizza_size == 3) {
+        printf("You chose Large pizza.\n");
+        total= large_pizza;
+    } else {
+        printf("Invalid size.\n");
+    }
+    //crust type
+    printf("\nChoose crust type:\n");
+    printf("1. Regular crust ($0)\n");
+    printf("2. Thin crust ($1)\n");
+    printf("3. Stuffed crust ($2)\n");
+    printf("Enter your choice: ");
+    scanf("%d", &crust_type);
+
+    if (crust_type == 1) {
+        printf("Regular crust selected.\n");
+        total = total+0;
+    } else if (crust_type == 2) {
+        printf("Thin crust selected.\n");
+        total=total+1;
+    } else if (crust_type == 3) {
+        printf("Stuffed crust selected.\n");
+        total=total+2;
+    } else {
+        printf("Invalid crust type.\n");
+    }
+        
+    printf("\nDo you want extra cheese? (Y/N): ");
+    scanf(" %c", &extra_cheese);    
+
+    if (extra_cheese == 'Y' || extra_cheese == 'y') {
+    total += 1.5;  // add extra cheese cost
+    printf("Extra cheese added.\n");
+    }else if (extra_cheese == 'N' || extra_cheese == 'n') {
+    printf("No extra cheese.\n");
+    } else {
+    printf("Invalid input! No extra cheese added.\n");
+    }
+    int current_time;
+    printf("\nEnter the current time (0-23): ");
+    scanf("%d", &current_time);
+	if (current_time >= 11 && current_time <= 14) {
+        float discount = total * 0.10; // 10% discount
+        total -= discount;
+        printf("10%% discount applied! You saved $%.2f\n", discount);
+    } else {
+        printf("No discount at this time.\n");
+    }
+        printf("Total: $%.2f\n", total);
+           
+    return 0;
+}
+    
+
+
+
+
+
+
+
+
+    
